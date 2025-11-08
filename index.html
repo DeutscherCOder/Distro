@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Distributions Hub - Liquid Glass</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <select id="languageSelect">
+            <option value="en">🇺🇸 English</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="fr">🇫🇷 Français</option>
+            <option value="de">🇩🇪 Deutsch</option>
+            <option value="zh">🇨🇳 中文</option>
+        </select>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="glass-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fab fa-linux"></i>
+                <span data-translate="nav.title">Linux Hub</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" data-translate="nav.home">Home</a></li>
+                <li><a href="#distributions" data-translate="nav.distributions">Distributions</a></li>
+                <li><a href="#compare" data-translate="nav.compare">Compare</a></li>
+                <li><a href="#ai-assistant" data-translate="nav.ai">AI Assistant</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title" data-translate="hero.title">Discover the Perfect Linux Distribution</h1>
+            <p class="hero-subtitle" data-translate="hero.subtitle">Explore 30+ Linux distributions with detailed features, security info, and download links</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="scrollToSection('distributions')" data-translate="hero.explore">Explore Distributions</button>
+                <button class="btn-secondary" onclick="openAIAssistant()" data-translate="hero.ai">Ask AI Assistant</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search and Filter -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-container glass-card">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search distributions..." data-translate-placeholder="search.placeholder">
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all" data-translate="filter.all">All</button>
+                    <button class="filter-btn" data-filter="beginner" data-translate="filter.beginner">Beginner</button>
+                    <button class="filter-btn" data-filter="advanced" data-translate="filter.advanced">Advanced</button>
+                    <button class="filter-btn" data-filter="server" data-translate="filter.server">Server</button>
+                    <button class="filter-btn" data-filter="gaming" data-translate="filter.gaming">Gaming</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Distributions Grid -->
+    <section id="distributions" class="distributions-section">
+        <div class="container">
+            <h2 class="section-title" data-translate="distributions.title">Linux Distributions</h2>
+            <div class="distributions-grid" id="distributionsGrid">
+                <!-- Distributions will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Tool -->
+    <section id="compare" class="compare-section">
+        <div class="container">
+            <h2 class="section-title" data-translate="compare.title">Compare Distributions</h2>
+            <div class="compare-container glass-card">
+                <div class="compare-selectors">
+                    <select id="compare1" class="compare-select">
+                        <option value="" data-translate="compare.select">Select Distribution 1</option>
+                    </select>
+                    <div class="vs-divider">VS</div>
+                    <select id="compare2" class="compare-select">
+                        <option value="" data-translate="compare.select">Select Distribution 2</option>
+                    </select>
+                </div>
+                <div id="comparisonResult" class="comparison-result"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Assistant -->
+    <section id="ai-assistant" class="ai-section">
+        <div class="container">
+            <h2 class="section-title" data-translate="ai.title">AI Assistant</h2>
+            <div class="ai-container glass-card">
+                <div class="ai-chat" id="aiChat">
+                    <div class="ai-message">
+                        <i class="fas fa-robot"></i>
+                        <p data-translate="ai.welcome">Hello! I'm your Linux distribution assistant. Ask me anything about Linux distros, and I'll search the web for the latest information!</p>
+                    </div>
+                </div>
+                <div class="ai-input-container">
+                    <input type="text" id="aiInput" placeholder="Ask about Linux distributions..." data-translate-placeholder="ai.placeholder">
+                    <button id="aiSend" class="ai-send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="ai-api-key">
+                    <input type="password" id="apiKey" placeholder="Enter API key for enhanced search (optional)" data-translate-placeholder="ai.api">
+                    <small data-translate="ai.api_note">Supports: Serper, SerpAPI, Bing. Leave empty for basic search.</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Distribution Modal -->
+    <div id="distroModal" class="modal">
+        <div class="modal-content glass-card">
+            <span class="close">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
